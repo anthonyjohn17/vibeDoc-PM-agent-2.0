@@ -1,0 +1,30 @@
+# VibeDoc PM Agent 2.0 — Python dependencies
+
+# UI
+gradio==5.34.1
+requests>=2.31.0
+urllib3>=1.26.0
+certifi>=2022.12.7
+
+# Config & typing
+python-dotenv>=0.19.0
+pydantic>=1.10.0
+typing-extensions>=4.4.0
+
+# Async helpers
+aiofiles>=22.0
+anyio>=3.0
+
+# Optional HTTP stack (exports / side services)
+fastapi>=0.115.2
+uvicorn>=0.14.0
+
+# Markdown & exports
+markdown>=3.8.2
+python-docx>=1.2.0
+reportlab>=4.4.3
+html2text>=2024.4.24
+
+# Optional / heavy (uncomment if needed)
+# weasyprint>=57.0  # needs OS-level libs
+# zipfile is in the stdlib for Python 3.6+

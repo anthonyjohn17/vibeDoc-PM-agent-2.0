@@ -1,0 +1,1 @@
+Tidy the workspace: remove obvious scratch files or redundant drafts. **Do not** delete anything under `.claude/` unless the user explicitly asks. Keep `CONTRIBUTING.md`, `SECURITY.md`, and portfolio-facing docs intact.

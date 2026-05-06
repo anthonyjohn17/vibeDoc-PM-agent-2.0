@@ -1,0 +1,1 @@
+Push important project files to GitHub. Omit large generated artifacts and local-only docs unless they are intentional for reviewers. Prefer Conventional Commit messages (`feat:`, `fix:`, `docs:`). Follow [CONTRIBUTING.md](../../CONTRIBUTING.md).

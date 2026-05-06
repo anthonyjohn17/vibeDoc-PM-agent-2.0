@@ -1,0 +1,67 @@
+# Python cache / bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv/
+
+# Local / scratch test scripts
+test_*.py
+debug_*.py
+validate_*.py
+deployment_check.py
+
+# Generated outputs / logs
+result*.txt
+result*.md
+*.log
+vlog.log
+
+# Scratch / temp
+tmp*.md
+*_backup.py
+*_optimized.py
+*.tmp
+.DS_Store
+
+# Legacy local docs (keep out of commits)
+develop.md
+OPTIMIZATION_*.md
+CLAUDE.md
+ui_enhancements.html
+
+# Machine-local configuration
+configuration.json
+
+# Screenshots / exports (optional)
+image*.png
+
+# Python tooling artifacts
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# Editors / IDE
+.cursor/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS junk
+Thumbs.db
+Desktop.ini

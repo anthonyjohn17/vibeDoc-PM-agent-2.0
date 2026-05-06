@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  vibedoc:
+    build: .
+    container_name: vibedoc-pm-agent-2
+    ports:
+      - "7860:7860"
+    environment:
+      - PORT=7860
+      - ENVIRONMENT=production
+      # Must be set via .env (see .env.example)
+      - SILICONFLOW_API_KEY=${SILICONFLOW_API_KEY}
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - vibedoc-network
+
+  # Optional Redis (not required for core app)
+  redis:
+    image: redis:7-alpine
+    container_name: vibedoc-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - vibedoc-network
+
+  # Optional reverse proxy — provide nginx.conf and ssl/ locally if you enable this
+  nginx:
+    image: nginx:alpine
+    container_name: vibedoc-nginx
+    profiles:
+      - nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - vibedoc
+    restart: unless-stopped
+    networks:
+      - vibedoc-network
+
+volumes:
+  redis-data:
+
+networks:
+  vibedoc-network:
+    driver: bridge
